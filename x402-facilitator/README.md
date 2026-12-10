@@ -1,6 +1,6 @@
 # @sperax/x402-facilitator
 
-An [x402](https://github.com/coinbase/x402) payment facilitator that verifies and settles EIP-3009 USDC micropayments on Base, Arbitrum, and Ethereum.
+@sperax/x402-facilitator is a self-hostable [x402](https://github.com/coinbase/x402) payment facilitator that verifies and settles EIP-3009 USDC micropayments on Base, Arbitrum, and Ethereum. It implements x402 version 1 (scheme `exact`). The hosted Sperax service at `https://x402.sperax.io` is a separate x402 v2 deployment, described in [`../sperax-facilitator/`](../sperax-facilitator/).
 
 Built with [Hono](https://hono.dev), [viem](https://viem.sh), and [Zod](https://zod.dev).
 
@@ -47,7 +47,7 @@ pnpm dev
 | `pnpm dev` | Start dev server with hot reload |
 | `pnpm start` | Start production server |
 | `pnpm build` | Build for production |
-| `pnpm test` | Run tests (28 unit tests) |
+| `pnpm test` | Run tests (35 pass, 3 todo; the on-chain full-flow suite is skipped) |
 | `pnpm typecheck` | Type-check without emitting |
 
 ## API Endpoints
@@ -122,6 +122,8 @@ Facilitator metadata: address, supported chains, and tokens.
 
 ## Supported Chains
 
+Base is enabled by default. Every other chain needs its `ENABLE_*` flag and `*_RPC_URL` set (see `src/config/env.ts`).
+
 | Chain | Chain ID | USDC Address |
 |---|---|---|
 | Base | 8453 | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
@@ -134,8 +136,8 @@ Facilitator metadata: address, supported chains, and tokens.
 
 See [`.env.example`](.env.example) for all options. Required:
 
-- `FACILITATOR_PRIVATE_KEY` — 32-byte hex private key (the wallet that submits settlement transactions)
-- `BASE_RPC_URL` — RPC endpoint for Base (enabled by default)
+- `FACILITATOR_PRIVATE_KEY`: 32-byte hex private key (the wallet that submits settlement transactions)
+- `BASE_RPC_URL`: RPC endpoint for Base (enabled by default)
 
 Optional:
 
@@ -158,7 +160,7 @@ The repo includes `railway.json` for one-click Railway deployment. Set environme
 
 ## Security
 
-- **Private key**: Stored as an environment variable, never committed. The facilitator wallet only needs enough ETH for gas — it does not custody user funds.
+- **Private key**: Stored as an environment variable, never committed. The facilitator wallet only needs enough ETH for gas. It does not custody user funds.
 - **EIP-712 verification**: All payment signatures are cryptographically verified against the sender's address before settlement.
 - **Nonce protection**: Each authorization nonce is checked on-chain before submission to prevent replay attacks. In-flight nonces are tracked in memory to prevent concurrent double-settlement.
 - **Rate limiting**: Configurable per-IP rate limiting via middleware.
@@ -169,7 +171,7 @@ The repo includes `railway.json` for one-click Railway deployment. Set environme
 ```
 src/
 ├── index.ts                  # Hono server entry point
-├── server.ts                 # Server factory
+├── server.ts                 # Empty module kept for backward compatibility
 ├── core/
 │   ├── facilitator.ts        # Orchestrates verify → settle flow
 │   ├── verifier.ts           # EIP-712 signature + requirements validation
