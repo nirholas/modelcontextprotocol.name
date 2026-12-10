@@ -94,6 +94,41 @@ describe('Facilitator requirement binding', () => {
   });
 });
 
+describe('Facilitator fails closed', () => {
+  it('rejects verify when no payment requirements are supplied', async () => {
+    mockVerifyPayment.mockResolvedValue({ valid: true, signer: payment.authorization.from });
+    const f = await makeFacilitator();
+    const res = await f.verify(payment);
+    expect(res.isValid).toBe(false);
+    expect('invalidReason' in res && res.invalidReason).toContain('requirements');
+  });
+
+  it('refuses to settle when no payment requirements are supplied', async () => {
+    mockVerifyPayment.mockResolvedValue({ valid: true, signer: payment.authorization.from });
+    const f = await makeFacilitator();
+    const res = await f.settle(payment);
+    expect(res.success).toBe(false);
+    expect(res.errorReason).toContain('requirements');
+  });
+
+  it('rejects verify for an authorization whose nonce was already settled', async () => {
+    mockVerifyPayment.mockResolvedValue({ valid: true, signer: payment.authorization.from });
+    const { createMemoryNonceStore } = await import('../../src/core/nonce-store.js');
+    const nonceStore = createMemoryNonceStore();
+    const p = payment as unknown as { chainId: number; authorization: { from: string; nonce: string; validBefore: bigint } };
+    await nonceStore.set(String(p.chainId), p.authorization.from, p.authorization.nonce, Number(p.authorization.validBefore));
+    const { Facilitator } = await import('../../src/core/facilitator.js');
+    const f = new Facilitator({
+      privateKey: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
+      chains: [{ chainId: 8453, rpcUrl: 'https://base.example.com' }],
+      nonceStore,
+    } as never);
+    const res = await f.verify(payment, requirements);
+    expect(res.isValid).toBe(false);
+    expect('invalidReason' in res && res.invalidReason).toContain('already settled');
+  });
+});
+
 describe('Facilitator', () => {
   it('should export Facilitator class', async () => {
     const mod = await import('../../src/core/facilitator.js');
