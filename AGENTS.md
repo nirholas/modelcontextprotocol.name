@@ -4,28 +4,41 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Give AI agents access to money 💰1,100+ MCP tools - swap, bridge, stake, lend, trade, and deploy across most blockchains. The open MCP gateway where AI meets DeFi. Trade crypto, swap across DEXs, bridge chains, stake tokens, lend, track whales, read market news, analyze smart contracts, pay other agents autonomously via x402.
+x402 payment-facilitator content for the `modelcontextprotocol.name` domain. It holds two things: the TypeScript source of an x402 v1 facilitator (`x402-facilitator/`, MIT) and registry metadata and docs for the hosted Sperax facilitator at https://x402.sperax.io (`sperax-facilitator/`). The apex https://modelcontextprotocol.name is a separate Cloudflare Worker (Sperax MCP Gateway) whose source is not in this repository.
 
 - Homepage: https://modelcontextprotocol.name
 - Source: https://github.com/nirholas/modelcontextprotocol.name
 - Primary language: TypeScript
-- License: Other (see the LICENSE file)
+- License: root content is all rights reserved (see LICENSE); `x402-facilitator/` is MIT (its own LICENSE)
 
 ## Repository layout
 
-- `docs/`
-- `sperax-facilitator/`
-- `x402-facilitator/`
-- `README.md`
-- `LICENSE`
+- `x402-facilitator/`: the only code. Hono server in `src/` (routes `/verify`, `/settle`, `/supported`, `/health`, `/info`), core logic in `src/core/`, config in `src/config/`, tests in `tests/`.
+- `sperax-facilitator/`: `README.md` and `metadata.json` describing the hosted facilitator. Documentation only.
+- `docs/`: getting-started and examples pages.
+- `llms.txt`, `llms-full.txt`, `CITATION.cff`, `glama.json`: discovery metadata.
 
 ## Setup
 
-No package manifest is checked in. Follow the installation steps in `README.md`.
+Requires Node `^22.20.0 || >=24.5.0` and pnpm.
+
+```bash
+cd x402-facilitator
+pnpm install
+cp .env.example .env   # FACILITATOR_PRIVATE_KEY and BASE_RPC_URL are required
+```
 
 ## Commands
 
-No build, test or lint scripts are declared in the tree. Verify changes by running the project as `README.md` describes.
+Run from `x402-facilitator/`:
+
+- `pnpm dev`: start with hot reload (port 3402 by default)
+- `pnpm test`: vitest (35 tests pass, 3 are marked todo, the on-chain full-flow suite is skipped)
+- `pnpm typecheck`: `tsc --noEmit`
+- `pnpm build`: tsup bundle
+- `pnpm lint`: eslint
+
+Never use a real funded key for tests or local runs. Never commit `.env`.
 
 ## Conventions
 

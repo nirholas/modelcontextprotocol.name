@@ -1,23 +1,26 @@
 # Getting started with modelcontextprotocol.name
 
-Content for the `modelcontextprotocol.name` domain — MCP-related payment facilitator listings and source.
+x402 payment-facilitator content for the modelcontextprotocol.name domain: TypeScript facilitator source and the Sperax facilitator listing.
 
-## Install
+## Run the facilitator
+
+Requires Node 22.20 or later (or 24.5 or later) and pnpm.
 
 ```bash
 git clone https://github.com/nirholas/modelcontextprotocol.name.git
+cd modelcontextprotocol.name/x402-facilitator
+pnpm install
+cp .env.example .env   # set FACILITATOR_PRIVATE_KEY and BASE_RPC_URL
+pnpm dev
 ```
 
 ## Verify the install
 
-Clone the repository and run its checks to confirm everything works on your machine:
-
 ```bash
-git clone https://github.com/nirholas/modelcontextprotocol.name.git
-cd modelcontextprotocol.name
+curl http://localhost:3402/health
+pnpm test
+pnpm typecheck
 ```
-
-
 
 ## Next steps
 
