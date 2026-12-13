@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.16)
+        version: 2.1.11(hono@5.0.1)
       '@hono/zod-validator':
         specifier: ^0.9.1
-        version: 0.9.1(hono@4.13.16)(zod@4.6.7)
+        version: 0.9.1(hono@5.0.1)(zod@4.6.7)
       hono:
-        specifier: ^4.13.16
-        version: 4.13.16
+        specifier: ^5.0.1
+        version: 5.0.1
       ioredis:
         specifier: ^6.1.1
         version: 6.1.1(supports-color@7.2.0)
@@ -1111,9 +1111,9 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  hono@4.13.16:
-    resolution: {integrity: sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.1:
+    resolution: {integrity: sha512-siurwv4W+0FS3eK2HSrvq01HB3HPC4dQCKtjiKVArZfCFgZldKjAqjrSJwjGTFY3oDjOrholT29hcV/VzMiiWw==}
+    engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -1841,13 +1841,13 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/node-server@2.1.11(hono@4.13.16)':
+  '@hono/node-server@2.1.11(hono@5.0.1)':
     dependencies:
-      hono: 4.13.16
+      hono: 5.0.1
 
-  '@hono/zod-validator@0.9.1(hono@4.13.16)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.1)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.16
+      hono: 5.0.1
       zod: 4.6.7
 
   '@humanfs/core@0.19.2':
@@ -2417,7 +2417,7 @@ snapshots:
     dependencies:
       hookified: 1.15.1
 
-  hono@4.13.16: {}
+  hono@5.0.1: {}
 
   hookified@1.15.1: {}
 
