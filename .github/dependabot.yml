@@ -12,6 +12,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # tsup dts and typescript-eslint need TS < 6.1; TypeScript 7 broke build and lint.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/x402-facilitator"
     schedule:
