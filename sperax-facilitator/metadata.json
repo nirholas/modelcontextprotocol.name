@@ -1,13 +1,27 @@
 {
   "name": "Sperax Facilitator",
-  "description": "x402 payment facilitator by SperaxOS. Lets MCP servers and APIs accept USDC and USDs micropayments on Arbitrum and Base.",
+  "description": "x402 payment facilitator by SperaxOS. Lets MCP servers and APIs accept USDC and USDs micropayments on Arbitrum (Base configured, not live).",
   "facilitatorUrl": "https://x402.sperax.io",
   "x402Version": 2,
-  "networks": ["eip155:42161", "eip155:8453"],
-  "schemes": ["exact"],
-  "assets": ["USDC", "USDs"],
-  "settlementSchemes": ["eip3009", "permit2"],
-  "source": "https://github.com/Sperax/x402-facilitator",
+  "networks": [
+    "eip155:42161"
+  ],
+  "schemes": [
+    "exact"
+  ],
+  "assets": [
+    "USDC",
+    "USDs"
+  ],
+  "settlementSchemes": [
+    "eip3009",
+    "permit2"
+  ],
+  "source": "https://github.com/Sperax/USDs-x402-facilitator",
   "website": "https://sperax.io",
-  "app": "https://chat.sperax.io"
+  "app": "https://chat.sperax.io",
+  "networksConfiguredNotLive": [
+    "eip155:8453"
+  ],
+  "checkedAt": "2026-12-18"
 }

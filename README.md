@@ -4,26 +4,28 @@ modelcontextprotocol.name is a repository of x402 payment-facilitator content fo
 
 The domain's apex, `https://modelcontextprotocol.name`, is a separate Cloudflare Worker (the Sperax MCP Gateway). It answers `GET /` with a JSON list of the 27 MCP servers it fronts and serves each one over MCP JSON-RPC at `https://modelcontextprotocol.name/mcp/{server-id}`. The gateway source is not in this repository.
 
+> **Which facilitator to run.** The maintained self-hosted facilitator is [nirholas/x402-facilitator](https://github.com/nirholas/x402-facilitator): x402 v2, built on `@x402/core` and `@x402/evm` 2.34.0, tested against the attack list in [nirholas/agenti `docs/x402-correctness.md`](https://github.com/nirholas/agenti/blob/main/docs/x402-correctness.md), with a go-live checklist. The [`x402-facilitator/`](x402-facilitator/) directory here is an older x402 v1 snapshot of the same code, under the MIT license (the maintained repository is proprietary). It cannot talk to `@x402/*` v2 sellers or buyers and has known defects that can lose track of a payment (listed in [its README](x402-facilitator/README.md#status-legacy-do-not-use-on-mainnet)). Do not run it on mainnet.
+
 ## Contents
 
-- [`x402-facilitator/`](x402-facilitator/): TypeScript source (Hono, viem, Zod) for an x402 v1 facilitator that verifies and settles EIP-3009 `transferWithAuthorization` USDC payments, Base by default and Base Sepolia, Arbitrum and Ethereum when enabled. MIT-licensed. See its [README](x402-facilitator/README.md).
-- [`sperax-facilitator/`](sperax-facilitator/): registry metadata and documentation for the hosted Sperax facilitator (`https://x402.sperax.io`, x402 v2, Arbitrum and Base).
+- [`x402-facilitator/`](x402-facilitator/): legacy TypeScript source (Hono, viem, Zod) for an x402 **v1** facilitator that verifies and settles EIP-3009 `transferWithAuthorization` USDC payments. MIT-licensed. Not maintained; see the note above and its [README](x402-facilitator/README.md).
+- [`sperax-facilitator/`](sperax-facilitator/): registry metadata and documentation for the hosted Sperax facilitator (`https://x402.sperax.io`, x402 v2; on 2026-12-18 it advertised Arbitrum One only).
 - [`docs/`](docs/): a short getting-started page and examples.
 
 ## Quick start
 
-Run the facilitator from source (Node 22.20 or later, or 24.5 or later, and pnpm):
+To run a facilitator, use the maintained one:
 
 ```bash
-git clone https://github.com/nirholas/modelcontextprotocol.name.git
-cd modelcontextprotocol.name/x402-facilitator
+git clone https://github.com/nirholas/x402-facilitator
+cd x402-facilitator
+cp .env.example .env   # FACILITATOR_PRIVATE_KEY, ENABLE_BASE_SEPOLIA=true
 pnpm install
-cp .env.example .env   # set FACILITATOR_PRIVATE_KEY and BASE_RPC_URL
-pnpm dev               # listens on port 3402 by default
+pnpm dev               # port 3402
 curl http://localhost:3402/supported
 ```
 
-`/supported` returns the payment kinds the instance can settle, for example `{"x402Version":1,"scheme":"exact","network":"base"}` with USDC on Base. Run the checks with `pnpm test` and `pnpm typecheck`.
+Or use the hosted Sperax facilitator: `curl https://x402.sperax.io/supported`.
 
 Call a tool on the hosted gateway:
 
@@ -42,19 +44,15 @@ An x402 facilitator is the service that checks and settles payments for HTTP 402
 
 ### Which payment scheme does the source in this repository settle?
 
-EIP-3009 `transferWithAuthorization` for USDC. The client signs an EIP-712 authorization and the facilitator wallet submits it and pays the gas. The source does not implement EIP-2612 permits or Permit2.
+EIP-3009 `transferWithAuthorization` for USDC, in the x402 v1 wire format. It is a legacy snapshot; [nirholas/x402-facilitator](https://github.com/nirholas/x402-facilitator) is the maintained x402 v2 version of the same idea.
 
-### Which chains does it support?
+### Why keep the legacy copy?
 
-Base is enabled by default. Base Sepolia, Arbitrum One, Arbitrum Sepolia and Ethereum are supported through `ENABLE_*` and `*_RPC_URL` environment variables (see `x402-facilitator/src/config/env.ts`).
-
-### What environment variables does it need?
-
-`FACILITATOR_PRIVATE_KEY` (the wallet that submits settlement transactions, which needs gas on each enabled chain) and `BASE_RPC_URL`. `REDIS_URL` is optional and shares replay protection between instances.
+It is the MIT-licensed version (the maintained repository is proprietary). Its known defects are listed in [its README](x402-facilitator/README.md#status-legacy-do-not-use-on-mainnet) so nobody runs it by mistake.
 
 ### Is the hosted facilitator at x402.sperax.io the same code?
 
-No. The hosted service reports itself as version 2.0.0 with x402 v2, Arbitrum and Base, USDC through EIP-3009 and USDs through Permit2. The source in `x402-facilitator/` is version 1.0.0 (x402 v1). The hosted service's own endpoints are listed in [`sperax-facilitator/`](sperax-facilitator/).
+No. The hosted service runs [Sperax/USDs-x402-facilitator](https://github.com/Sperax/USDs-x402-facilitator) (x402 v2, version 2.0.0, USDC through EIP-3009 and USDs through Permit2). On 2026-12-18 its `/supported` listed Arbitrum One only. The source in `x402-facilitator/` is a different, older x402 v1 implementation. The hosted service's endpoints are listed in [`sperax-facilitator/`](sperax-facilitator/).
 
 ### What is modelcontextprotocol.name itself?
 
@@ -74,7 +72,7 @@ Root repository content: all rights reserved, see [LICENSE](LICENSE). The `x402-
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md) covers install and first run.
+- [Getting started](docs/getting-started.md) points to the maintained facilitator and the hosted one.
 - [Examples](docs/examples.md) has copy-paste snippets.
 
 ## Star History

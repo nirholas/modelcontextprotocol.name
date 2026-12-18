@@ -1,6 +1,21 @@
 # @sperax/x402-facilitator
 
-@sperax/x402-facilitator is a self-hostable [x402](https://github.com/coinbase/x402) payment facilitator that verifies and settles EIP-3009 USDC micropayments on Base, Arbitrum, and Ethereum. It implements x402 version 1 (scheme `exact`). The hosted Sperax service at `https://x402.sperax.io` is a separate x402 v2 deployment, described in [`../sperax-facilitator/`](../sperax-facilitator/).
+@sperax/x402-facilitator is a legacy self-hostable [x402](https://github.com/coinbase/x402) payment facilitator that verifies and settles EIP-3009 USDC micropayments on Base, Arbitrum, and Ethereum. It implements x402 version 1 (scheme `exact`). The hosted Sperax service at `https://x402.sperax.io` is a separate x402 v2 deployment, described in [`../sperax-facilitator/`](../sperax-facilitator/).
+
+## Status: legacy, do not use on mainnet
+
+This directory is an older x402 **v1** snapshot. The maintained facilitator is [nirholas/x402-facilitator](https://github.com/nirholas/x402-facilitator) (x402 v2 on `@x402/core` and `@x402/evm` 2.34.0, with tests for every item below). This copy is MIT-licensed and not maintained. Known defects, found in the 2026-12-18 review:
+
+| Where | Defect | Severity |
+|---|---|---|
+| `src/core/facilitator.ts:216` | A broadcast whose receipt wait times out (or whose RPC response fails) returns `success: false` with no transaction hash. The seller tells the buyer it failed, the buyer signs again, and both transfers can land. The spec answer is `settlement_pending` with the hash. A reverted transaction also comes back without its hash. | high (double payment) |
+| `src/config/env.ts:24-28` | `z.coerce.boolean()` turns the string `"false"` into `true`, so `ENABLE_ETHEREUM=false` enables Ethereum. Base mainnet is on by default with the rate-limited public RPC `mainnet.base.org`. | high |
+| wire format | x402 v1 (`chainId`, `maxAmountRequired`, network names like `base`). No `@x402/*` v2 seller or buyer can use it. | high (interop) |
+| `src/core/verifier.ts:78`, `src/core/requirements.ts:18` | Amount check is "at least", not "exactly" as the exact scheme requires. | medium |
+| `src/config/tokens.ts:41` | Base Sepolia USDC domain name is `"USD Coin"`; on chain it is `"USDC"`, so Base Sepolia payments never verify. | medium (testnet) |
+| `src/routes/supported.ts` | Chains are advertised whether or not the gas wallet holds any ETH. | medium |
+| `src/middleware/rateLimit.ts:21` | The rate limit keys on the client-supplied `X-Forwarded-For`, so it can be bypassed. | medium |
+| any token | Any token with `transferWithAuthorization` in the registry is settled; only the registry limits it, and there is no check of `name()`/`version()` against the chain. | low |
 
 Built with [Hono](https://hono.dev), [viem](https://viem.sh), and [Zod](https://zod.dev).
 

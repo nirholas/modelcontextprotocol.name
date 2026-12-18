@@ -6,7 +6,7 @@ The Sperax x402 facilitator is a hosted payment service by [SperaxOS](https://sp
 - Reports itself as: "Sperax x402 facilitator", version 2.0.0, x402 version 2
 - OpenAPI description: https://x402.sperax.io/openapi.json
 
-The hosted service is not the code in [`../x402-facilitator/`](../x402-facilitator/). That directory is an x402 v1 implementation (version 1.0.0) that you can run yourself. The tables below describe the hosted service as it answered on 2026-12-10.
+The hosted service runs [Sperax/USDs-x402-facilitator](https://github.com/Sperax/USDs-x402-facilitator). It is not the code in [`../x402-facilitator/`](../x402-facilitator/), which is a legacy x402 v1 implementation. The tables below describe the hosted service as it answered on 2026-12-18.
 
 ## How it works with MCP
 
@@ -19,16 +19,18 @@ MCP servers can gate tool access behind x402 payments. When an agent calls a pai
 
 ## Supported networks
 
-| Network | CAIP-2 id |
-|---------|-----------|
-| Arbitrum One | `eip155:42161` |
-| Base | `eip155:8453` |
+| Network | CAIP-2 id | Status on 2026-12-18 |
+|---------|-----------|----------------------|
+| Arbitrum One | `eip155:42161` | listed in `/supported` |
+| Base | `eip155:8453` | configured, not listed (settlement wallet unfunded on Base) |
+
+`/supported` is the source of truth; check it before advertising a network.
 
 ## Supported assets
 
 | Token | Network | Transfer method |
 |-------|---------|-----------------|
-| USDC | Base, Arbitrum One | EIP-3009 `transferWithAuthorization` |
+| USDC | Arbitrum One (Base when enabled) | EIP-3009 `transferWithAuthorization` |
 | USDs | Arbitrum One | Permit2, with `erc20ApprovalGasSponsoring` |
 
 `GET /supported` also lists the gas-sponsoring extensions `eip2612GasSponsoring` and `erc20ApprovalGasSponsoring`. `GET /assets` returns the per-asset details (addresses, decimals, EIP-712 domain).
@@ -56,7 +58,7 @@ curl https://x402.sperax.io/supported
 
 ## Run your own
 
-[`../x402-facilitator/`](../x402-facilitator/) in this repository is a self-hostable x402 v1 facilitator for EIP-3009 USDC on Base (and Arbitrum, Ethereum and the testnets when enabled). Setup instructions are in its [README](../x402-facilitator/README.md). Its source is also published at [github.com/Sperax/x402-facilitator](https://github.com/Sperax/x402-facilitator).
+Run [nirholas/x402-facilitator](https://github.com/nirholas/x402-facilitator) (x402 v2, EIP-3009 USDC on Base, Arbitrum and Ethereum) or the hosted service's own source, [Sperax/USDs-x402-facilitator](https://github.com/Sperax/USDs-x402-facilitator). The legacy [`../x402-facilitator/`](../x402-facilitator/) directory here is x402 v1 and should not be used on mainnet.
 
 ## About SperaxOS
 

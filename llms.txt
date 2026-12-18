@@ -1,13 +1,14 @@
 # modelcontextprotocol.name
 
-> x402 payment-facilitator content for the modelcontextprotocol.name domain: TypeScript source for a facilitator that verifies and settles EIP-3009 USDC payments, plus the listing for the hosted Sperax facilitator at x402.sperax.io.
+> x402 payment-facilitator content for the modelcontextprotocol.name domain: legacy x402 v1 TypeScript source for a facilitator (the maintained x402 v2 one is https://github.com/nirholas/x402-facilitator), plus the listing for the hosted Sperax facilitator at x402.sperax.io.
 
 modelcontextprotocol.name is a repository by nirholas, part of the three.ws ecosystem. The root content is all rights reserved; the `x402-facilitator/` directory is MIT-licensed. The domain's apex, https://modelcontextprotocol.name, is a separate gateway worker listing 27 MCP servers as JSON at `/` and serving each at `/mcp/{server-id}`; its source is not in this repository.
 
 ## Docs
 
 - [README](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/README.md): contents, quick start and FAQ
-- [x402-facilitator README](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/x402-facilitator/README.md): setup, API endpoints, environment variables, architecture
+- [x402-facilitator README](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/x402-facilitator/README.md): legacy x402 v1 facilitator, known defects, do not use on mainnet
+- [Maintained facilitator](https://github.com/nirholas/x402-facilitator): x402 v2 on @x402/core and @x402/evm
 - [Sperax facilitator listing](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/sperax-facilitator/README.md): the hosted facilitator at https://x402.sperax.io
 - [AGENTS.md](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/modelcontextprotocol.name/blob/HEAD/llms-full.txt): the README inlined

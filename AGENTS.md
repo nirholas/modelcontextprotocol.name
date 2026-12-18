@@ -4,7 +4,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-x402 payment-facilitator content for the `modelcontextprotocol.name` domain. It holds two things: the TypeScript source of an x402 v1 facilitator (`x402-facilitator/`, MIT) and registry metadata and docs for the hosted Sperax facilitator at https://x402.sperax.io (`sperax-facilitator/`). The apex https://modelcontextprotocol.name is a separate Cloudflare Worker (Sperax MCP Gateway) whose source is not in this repository.
+x402 payment-facilitator content for the `modelcontextprotocol.name` domain. It holds two things: the legacy TypeScript source of an x402 v1 facilitator (`x402-facilitator/`, MIT; not maintained, with known defects listed in its README; the maintained x402 v2 facilitator is https://github.com/nirholas/x402-facilitator, so make facilitator changes there) and registry metadata and docs for the hosted Sperax facilitator at https://x402.sperax.io (`sperax-facilitator/`). The apex https://modelcontextprotocol.name is a separate Cloudflare Worker (Sperax MCP Gateway) whose source is not in this repository.
 
 - Homepage: https://modelcontextprotocol.name
 - Source: https://github.com/nirholas/modelcontextprotocol.name

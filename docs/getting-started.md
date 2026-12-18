@@ -2,24 +2,25 @@
 
 x402 payment-facilitator content for the modelcontextprotocol.name domain: TypeScript facilitator source and the Sperax facilitator listing.
 
-## Run the facilitator
+## Run a facilitator
 
-Requires Node 22.20 or later (or 24.5 or later) and pnpm.
+Use the maintained x402 v2 facilitator, [nirholas/x402-facilitator](https://github.com/nirholas/x402-facilitator):
 
 ```bash
-git clone https://github.com/nirholas/modelcontextprotocol.name.git
-cd modelcontextprotocol.name/x402-facilitator
+git clone https://github.com/nirholas/x402-facilitator
+cd x402-facilitator
+cp .env.example .env   # FACILITATOR_PRIVATE_KEY, ENABLE_BASE_SEPOLIA=true, BASE_SEPOLIA_RPC_URL
 pnpm install
-cp .env.example .env   # set FACILITATOR_PRIVATE_KEY and BASE_RPC_URL
 pnpm dev
+curl http://localhost:3402/supported
 ```
 
-## Verify the install
+The `x402-facilitator/` directory in this repository is a legacy x402 v1 snapshot with known defects (see its README). Do not run it on mainnet.
+
+## Use the hosted Sperax facilitator
 
 ```bash
-curl http://localhost:3402/health
-pnpm test
-pnpm typecheck
+curl https://x402.sperax.io/supported
 ```
 
 ## Next steps
